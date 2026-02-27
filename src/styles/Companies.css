@@ -1,0 +1,17 @@
+.companies-section { padding: 0 4%; margin-bottom: 3vw; }
+.companies-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.company-card {
+  background: #2a2a2a;
+  border-radius: 4px;
+  padding: 16px 24px;
+  cursor: pointer;
+  min-width: 130px;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.2s;
+}
+.company-card:hover { background: #3a3a3a; transform: translateY(-2px); }
+.company-card img { max-height: 36px; max-width: 110px; object-fit: contain; filter: brightness(0.6) grayscale(1); }
+.company-card:hover img { filter: brightness(1) grayscale(0); }

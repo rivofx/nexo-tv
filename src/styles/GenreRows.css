@@ -1,0 +1,155 @@
+/* ── Browse by Genre section ── */
+.genre-rows-section {
+  padding: 0 4%;
+  margin-bottom: 4vw;
+}
+
+.genre-rows-title-bar {
+  margin-bottom: 20px;
+  padding-top: 10px;
+}
+
+.genre-rows-main-title {
+  font-size: 1.4vw;
+  font-weight: 700;
+  color: #e5e5e5;
+}
+@media (max-width: 900px) {
+  .genre-rows-main-title { font-size: 1.1rem; }
+}
+
+/* ── Individual genre section ── */
+.genre-section {
+  margin-bottom: 28px;
+}
+
+.genre-section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.genre-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e5e5e5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.genre-emoji {
+  font-size: 1rem;
+}
+
+/* ── Scrollable row wrapper ── */
+.genre-row-wrapper {
+  position: relative;
+}
+
+.genre-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: 6px;
+}
+
+/* ── Arrow buttons ── */
+.genre-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(0,0,0,0.75);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: white;
+  width: 32px;
+  height: 48px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s;
+  opacity: 0;
+}
+.genre-row-wrapper:hover .genre-arrow { opacity: 1; }
+.genre-arrow:hover { background: rgba(229,9,20,0.85); border-color: transparent; }
+.genre-arrow.left  { left: -16px; }
+.genre-arrow.right { right: -16px; }
+
+/* ── Individual card ── */
+.genre-card-link {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.genre-card {
+  position: relative;
+  width: 130px;
+  aspect-ratio: 2/3;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #2a2a2a;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.genre-card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.7);
+  z-index: 5;
+}
+
+.genre-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.genre-card-no-img {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #555;
+  font-size: 1.5rem;
+}
+
+/* Play icon overlay */
+.genre-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.genre-card:hover .genre-card-overlay { opacity: 1; }
+.genre-card-overlay i {
+  font-size: 2rem;
+  color: white;
+  filter: drop-shadow(0 0 6px rgba(0,0,0,0.8));
+}
+
+/* ── Skeleton loading ── */
+.genre-card.skeleton {
+  background: linear-gradient(90deg, #1e1e1e 25%, #2a2a2a 50%, #1e1e1e 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+@media (max-width: 768px) {
+  .genre-card { width: 110px; }
+  .genre-arrow { display: none; }
+}

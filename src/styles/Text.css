@@ -1,0 +1,11 @@
+.text-primary { color: var(--main) !important; }
+.text-muted { color: #737373 !important; }
+.text-white { color: white !important; }
+.text-sm { font-size: 0.875rem !important; }
+.text-xs { font-size: 0.75rem !important; }
+.font-bold { font-weight: 700 !important; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=Netflix+Sans:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('./Banner.css');
+@import url('./main.css');
+@import url('./MovieDetails.css');
+@import url('./NavBar.css');
+@import url('Player.css');
+@import url('./Search.css');
+@import url('./SideBar.css');
+@import url('./Text.css');
+@import url('./TvShowDetails.css');
+@import url('./Upcoming.css');
+
+:root {
+  --bg: #141414;
+  --bg2: #1f1f1f;
+  --bg3: #2a2a2a;
+  --main: #e50914;
+  --main-dark: #b20710;
+  --sec: #e50914;
+  --text: #ffffff;
+  --text-muted: #a3a3a3;
+  --ff: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --section-heading: 1.4vw;
+  --fs-lg: 1.1rem;
+  --fs-md: 1rem;
+  --fs-sm: 0.875rem;
+  --fs-x-sm: 0.75rem;
+  --fw-7: 700;
+  --fw-6: 600;
+  --fw-5: 500;
+  --fw-4: 400;
+  --px: 60px;
+  --radius: 4px;
+}
+
+* {
+  font-family: var(--ff);
+  font-weight: var(--fw-4);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  outline: none;
+  border: none;
+  text-decoration: none;
+  transition: all 0.15s ease;
+  line-height: 1.5;
+}
+
+html { overflow-x: hidden; scroll-behavior: smooth; }
+
+body {
+  background: var(--bg) !important;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.movies, .category, .live { padding: 0 4%; }
+*, *::before, *::after { box-sizing: border-box; }
+
+h1, h2, h3, h4, h5, h6 { color: var(--text); }
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  object-fit: cover;
+}
+
+input, button, select { font: inherit; background: none; border: none; outline: none; }
+button { color: var(--text); cursor: pointer; }
+li { list-style: none; }
+a { text-decoration: none; display: block; color: var(--text); }
+
+/* Section row header - matches Flixer exactly */
+.section-heading {
+  font-size: 1.4vw;
+  font-weight: 700;
+  margin-bottom: 0.5em;
+  color: #e5e5e5;
+  letter-spacing: 0;
+  display: block;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--main); }
+
+::selection { background: var(--main); color: #fff; }
+
+@media (max-width: 1200px) {
+  :root { --px: 4%; }
+  .sidebar, .sidebar-trending { display: none; }
+  body { margin-right: 0 !important; padding: 0; }
+  .banner, .movies, .category, .live { padding: 0; }
+  .footer-content { flex-direction: column; }
+  .footer-brand { margin-right: 0; margin-bottom: 40px; }
+  .footer-links { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  :root { --px: 3%; --section-heading: 1.2rem; }
+  .section-heading { font-size: 1rem; }
+  .movies { margin-top: 60px; }
+  .filter-bar { flex-direction: column; align-items: flex-start; }
+  .mobile-menu {
+    display: flex; flex-direction: column;
+    position: absolute; top: 68px; right: 0; left: 0;
+    background: rgba(20,20,20,0.98);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 20px; z-index: 1000;
+  }
+  .mobile-menu a { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; }
+  #trending:checked ~ .checked-radio-bg { background: var(--main); width: 23%; left: 2%; }
+  #popular:checked ~ .checked-radio-bg { background: var(--main); width: 23%; left: 25%; }
+  #upcoming:checked ~ .checked-radio-bg { background: var(--main); width: 25%; left: 48%; }
+  #trending2:checked ~ .checked-radio-bg { background: var(--main); width: 26%; left: 2%; }
+  #popular2:checked ~ .checked-radio-bg { background: var(--main); width: 25%; left: 29%; }
+  #upcoming2:checked ~ .checked-radio-bg { background: var(--main); width: 28%; left: 55%; }
+}
+
+@media (max-width: 575px) {
+  :root { --px: 3%; }
+  .footer-copyright { flex-direction: column-reverse; gap: 12px; }
+}
